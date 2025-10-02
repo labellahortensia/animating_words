@@ -26,14 +26,12 @@ function draw() {
   }
 }
 
-funtion computePoints(factor){
-    points = font.textToPoints(txt,xTxt,yTxt, fontSize {
-    sampleFactor : factor
-});
-let bounds = font.textBounds(txt,xTxt,yTxt,fontSize);
+function computePoints(factor){
+    points = font.textToPoints(txt,xTxt,yTxt, fontSize, {sampleFactor : factor});
+    let bounds = font.textBounds(txt,xTxt,yTxt,fontSize);
 for (let i=0; i<points.length; i=i+1){
     let p = points[i];
     p.x = p.x - (bounds.x-xTxt+bounds.w/2);
     p.y = p.y + bounds.h/2;
-}
+    }
 }
